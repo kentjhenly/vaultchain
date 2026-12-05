@@ -40,6 +40,7 @@ contract Attacker is IERC721Receiver {
         market.withdraw();
     }
 
+    /// @inheritdoc IERC721Receiver
     function onERC721Received(address, address, uint256, bytes calldata) external returns (bytes4) {
         if (reenterBuyId != 0) {
             uint256 id = reenterBuyId;
@@ -49,6 +50,7 @@ contract Attacker is IERC721Receiver {
         return IERC721Receiver.onERC721Received.selector;
     }
 
+    /// @notice Receives withdrawn proceeds; re-enters `withdraw` once when armed.
     receive() external payable {
         if (reenterWithdraw) {
             reenterWithdraw = false;
