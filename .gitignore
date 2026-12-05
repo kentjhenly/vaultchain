@@ -8,3 +8,5 @@ coverage.json
 frontend/node_modules/
 frontend/dist/
 gas-report.txt
+CLAUDE.md
+PROMPT.md
