@@ -1,6 +1,6 @@
 # Vaultchain: Vault-Backed Tokenized Trading Cards
 
-CSCI2730 Blockchain project report · Kent (1155199398) · Repository: `<GitHub URL>`
+CSCI2730 Blockchain project report · Kent (1155199398) · Repository: https://github.com/kentjhenly/vaultchain
 
 ## 1. Problem
 
