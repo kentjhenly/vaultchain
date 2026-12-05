@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaultchain</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <h1>Vaultchain</h1>
+          <p>Vault-backed trading cards · local Hardhat network</p>
+        </div>
+      </div>
+      <div class="wallet">
+        <span id="account" class="pill">Not connected</span>
+        <button id="connect">Connect MetaMask</button>
+      </div>
+    </header>
+
+    <nav id="tabs" hidden>
+      <button data-view="collector" class="active">Collector</button>
+      <button data-view="market">Market</button>
+      <button data-view="operator">Operator</button>
+    </nav>
+
+    <main id="app">
+      <section class="empty">
+        <h2>Connect your wallet to begin</h2>
+        <p>MetaMask must be on the Hardhat network (chainId 31337, RPC http://127.0.0.1:8545).</p>
+      </section>
+    </main>
+
+    <div id="toasts" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
