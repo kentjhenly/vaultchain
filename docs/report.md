@@ -24,7 +24,7 @@ claim real custody.
 
 ## 3. Contracts
 
-**VaultCards** (ERC-721 + AccessControl, OpenZeppelin v5) stores one `Card {certId, depositor, state, metadataURI}`
+**VaultCards** (ERC-721 + AccessControl, OpenZeppelin v5) (Entriken et al. 2018; OpenZeppelin n.d.) stores one `Card {certId, depositor, state, metadataURI}`
 per id. A `usedCert` mapping makes each grading certificate unique. Only `VAULT_OPERATOR_ROLE` can mint, and minting
 happens only inside `verifyAndVault`. `redeem` requires the caller to own the token and the card to be `Vaulted`.
 
@@ -57,10 +57,10 @@ from these logs.
 - **Access control:** OpenZeppelin `AccessControl`. Minting and rejecting require the operator role, and `setMarket`
   requires the admin role and works only once.
 - **Reentrancy:** `nonReentrant` on `buy`, `withdraw` and `acceptSwap`. All functions update state before making
-  external calls. Tests use an attacker contract that tries to re-enter `buy` from `onERC721Received` and `withdraw`
+  external calls (checks-effects-interactions; Solidity Team n.d.-b). Tests use an attacker contract that tries to re-enter `buy` from `onERC721Received` and `withdraw`
   from `receive`; both attempts revert.
 - **Payments:** sellers are never paid directly in the purchase transaction. They withdraw, so a seller that rejects
-  ETH cannot block a sale.
+  ETH cannot block a sale (the withdrawal pattern; Solidity Team n.d.-a).
 - **Integrity:** a certId cannot be submitted twice, a redeemed card cannot be redeemed, minted or listed again, a
   listed card cannot be redeemed, and an approved operator cannot list someone else's card.
 - **Style:** custom errors throughout, NatSpec on every external function, no loops over user data, no `tx.origin`.
@@ -70,7 +70,7 @@ from these logs.
 
 | Metric | Result |
 |--------|--------|
-| Tests | 36 passing (VaultCards 18, CardMarket 17, end-to-end 1) |
+| Tests | 36 passing on Hardhat (Nomic Foundation n.d.): VaultCards 18, CardMarket 17, end-to-end 1 |
 | Line coverage | 100% VaultCards, 100% CardMarket (branch 100% / 96.9%) |
 | Gas (avg) | submitCard 133k · verifyAndVault 81k · list 114k · buy 84k · redeem 37k · withdraw 33k |
 | Frontend | Collector, Market and Operator views; the full flow was tested end to end in a browser |
@@ -80,4 +80,23 @@ from these logs.
 The vault, the card authentication and the redemption shipping are all simulated. There are no platform fees,
 auctions or royalties. The UI reads every card with one RPC call each, which is fine on a local chain but would need
 an indexer at scale. Possible next steps are several operators with multi-signature approval, a proof-of-reserve audit
-trail, and EIP-2981 royalties.
+trail, and EIP-2981 royalties (Burks et al. 2020).
+
+## References
+
+Burks, Zach, James Morgan, Blaine Malone, and James Seibel. 2020. "ERC-2981: NFT Royalty Standard." Ethereum
+Improvement Proposals, no. 2981. https://eips.ethereum.org/EIPS/eip-2981.
+
+Entriken, William, Dieter Shirley, Jacob Evans, and Nastassia Sachs. 2018. "ERC-721: Non-Fungible Token Standard."
+Ethereum Improvement Proposals, no. 721. https://eips.ethereum.org/EIPS/eip-721.
+
+Nomic Foundation. n.d. "Hardhat Documentation." Accessed December 5, 2026. https://hardhat.org/docs.
+
+OpenZeppelin. n.d. "OpenZeppelin Contracts 5.x Documentation." Accessed December 5, 2026.
+https://docs.openzeppelin.com/contracts/5.x/.
+
+Solidity Team. n.d.-a. "Common Patterns: Withdrawal from Contracts." Solidity Documentation. Accessed December 5,
+2026. https://docs.soliditylang.org/en/latest/common-patterns.html.
+
+Solidity Team. n.d.-b. "Security Considerations." Solidity Documentation. Accessed December 5, 2026.
+https://docs.soliditylang.org/en/latest/security-considerations.html.
